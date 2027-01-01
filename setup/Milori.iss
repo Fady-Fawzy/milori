@@ -90,7 +90,7 @@ end;
 function InitializeUninstall(): Boolean;
 begin
   Result := Ended(ExpandConstant('{app}\Milori.exe'));
-  if not Result then
+  if not Result and not UninstallSilent then
     SuppressibleMsgBox('Milori is still open. Close it, then try again.', mbError, MB_OK, IDOK);
 end;
 
@@ -106,7 +106,7 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var Code: Integer;
 begin
-  if (CurStep = ssPostInstall) and not HasWebView() then
+  if (CurStep = ssPostInstall) and not WizardSilent and not HasWebView() then
     if SuppressibleMsgBox('Milori needs Microsoft Edge WebView2, which is missing on this computer. Open Microsoft''s page to get it?', mbConfirmation, MB_YESNO, IDNO) = IDYES then
       ShellExec('open', 'https://developer.microsoft.com/microsoft-edge/webview2/#download-section', '', '', SW_SHOWNORMAL, ewNoWait, Code);
 end;
@@ -114,6 +114,6 @@ end;
 // Notes are never deleted with the program
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
-  if CurUninstallStep = usPostUninstall then
+  if (CurUninstallStep = usPostUninstall) and not UninstallSilent then
     SuppressibleMsgBox('Milori is gone. Your notes are still there, in case you come back:' + #13#10#13#10 + ExpandConstant('{localappdata}\Milori') + #13#10#13#10 + 'Delete that folder if you do not want them any more.', mbInformation, MB_OK, IDOK);
 end;

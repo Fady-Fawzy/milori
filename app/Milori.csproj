@@ -9,7 +9,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>Milori</RootNamespace>
     <AssemblyName>Milori</AssemblyName>
-    <Version>0.17.1</Version>
+    <Version>0.17.2</Version>
     <Product>Milori</Product>
     <Authors>Fady Fawzy</Authors>
     <Company>Fady Fawzy</Company>

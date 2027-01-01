@@ -1,12 +1,12 @@
 {
-    "version": "0.17.1",
+    "version": "0.17.2",
     "description": "A PDF reader for Windows that you write on by hand",
     "homepage": "https://github.com/Fady-Fawzy/milori",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Fady-Fawzy/milori/releases/download/v0.17.1/Milori.zip",
-            "hash": "efd96cb0e5aec52eba1c1b27981e09569bf7600370476bb4829824e903ad03ce"
+            "url": "https://github.com/Fady-Fawzy/milori/releases/download/v0.17.2/Milori.zip",
+            "hash": "686520b074a19b52fcc61ad51023974d3a4b4a11602812d1cf4e70ec816817d7"
         }
     },
     "shortcuts": [["Milori.exe", "Milori"]],
