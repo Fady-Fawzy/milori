@@ -1,0 +1,8 @@
+/* The small line that says which page is being read. It stands still, so its glass costs next to nothing. */
+.reading { left: 16px; bottom: 16px; z-index: 9; display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s1) var(--s1) var(--s4); font-variant-numeric: tabular-nums; }
+.reading .btn { color: var(--accent); font-weight: 600; }
+.testing .reading { display: none; }
+@media (max-width: 900px) { .reading { bottom: 80px; left: 8px; } }
+[data-look="glass"] .reading { background: var(--sheen), var(--tint); -webkit-backdrop-filter: var(--haze) var(--clear); backdrop-filter: var(--haze) var(--lens,) var(--clear); box-shadow: var(--rim), var(--edge), var(--lift); border: 0; border-radius: var(--pill); }
+[data-look="glass"] .zooming .reading { background: var(--mist); -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-look="glass"][data-theme="light"] .reading { --text-2: #29302d; --accent: #07503f; }

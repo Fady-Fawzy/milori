@@ -1,0 +1,74 @@
+/* Design tokens. The extension will use this same file. */
+:root {
+  /* The system font costs no load time and has matching Arabic for file names. */
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  --t-small: 12px;
+  --t-body: 13px;
+  --t-title: 15px;
+  --t-large: 20px;
+
+  /* 4 px grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+
+  /* Radii nest: a 12 px panel with 4 px padding holds 8 px controls. */
+  --r-control: 8px;
+  --r-panel: 12px;
+
+  --bar: 48px;
+  --hit: 36px;
+
+  --fast: 120ms;
+  --slow: 180ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* The document never changes with the theme. */
+  --paper: #ffffff;
+  --paper-ink: #1d2120;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --desk: #dcdfde;
+  --surface: #f6f7f7;
+  --raised: #ffffff;
+  --text: #1a1e1d;
+  --text-2: #56605c;
+  --line: #1a1e1d1f;
+  --field: #1a1e1d0d;
+  --field-line: #747e7a;
+  --hover: #1a1e1d0f;
+  --press: #1a1e1d1f;
+  --accent: #0b6b57;
+  --accent-hover: #095a49;
+  --accent-soft: #0b6b571f;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --float: 0 1px 2px #1a1e1d1a, 0 8px 24px #1a1e1d24;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* The desk is lighter than the bar, so a white page glares less at its edges. */
+  --desk: #303433;
+  --surface: #1d2020;
+  --raised: #262a29;
+  --text: #e8ecea;
+  --text-2: #a7b0ac;
+  --line: #ffffff1f;
+  --field: #ffffff12;
+  --field-line: #838d89;
+  --hover: #ffffff14;
+  --press: #ffffff26;
+  --accent: #3fd69b;
+  --accent-hover: #63e0b0;
+  --accent-soft: #3fd69b2e;
+  --on-accent: #06231b;
+  --danger: #ff9a8f;
+  --float: 0 1px 2px #0000004d, 0 8px 24px #00000066;
+}

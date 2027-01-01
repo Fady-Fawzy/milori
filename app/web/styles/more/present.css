@@ -1,0 +1,18 @@
+/* Presenting: the page on black, nothing else, and a small bar that goes away. */
+.presenting .desk { inset: 0; padding: 0; overflow: hidden; scrollbar-gutter: auto; background: #000; touch-action: none; user-select: none; }
+.presenting :is(.leave, .board, .strip, .chosen, .find, .start) { display: none; }
+.presenting .text { display: none; }
+.presenting.asleep:not(.inking) .desk { cursor: none; }
+.present-light { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 7; pointer-events: none; touch-action: none; }
+.present-light[data-mode="laser"] { pointer-events: auto; cursor: none; }
+.present-light[data-mode="vanish"] { pointer-events: auto; cursor: crosshair; }
+.present-bar { left: 50%; bottom: 16px; translate: -50% 0; z-index: 8; display: flex; align-items: center; gap: 2px; padding: var(--s1); white-space: nowrap; transition: opacity var(--slow) var(--ease), visibility var(--slow); animation: none; }
+.present-bar .where { min-width: 64px; text-align: center; }
+.present-bar .time { min-width: 44px; text-align: center; margin: 0 var(--s1); }
+.asleep .present-bar:not(:focus-within) { opacity: 0; visibility: hidden; }
+/* The writing bar has the lower edge. */
+.presenting.inking .present-bar { bottom: auto; top: 12px; }
+.present-blank { position: fixed; inset: 0; z-index: 30; cursor: none; }
+[data-look="glass"] .present-bar { background: var(--sheen), var(--tint); -webkit-backdrop-filter: var(--haze) var(--clear); backdrop-filter: var(--haze) var(--lens,) var(--clear); box-shadow: var(--rim), var(--edge), var(--lift); border: 0; border-radius: calc(var(--hit) / 2 + 4px); }
+[data-look="glass"][data-theme="light"] .present-bar { --text-2: #29302d; --accent: #07503f; }
+@media (max-width: 640px) { .present-bar { bottom: max(8px, env(safe-area-inset-bottom)); } .present-bar .btn { min-width: 36px; padding: 0 var(--s1); } .present-bar .where { min-width: 52px; } .present-bar .time { display: none; } }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Milori</title>
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self' data: blob:; connect-src 'self' https: http: blob: data:; base-uri 'none'; form-action 'none'">
+<script src="src/theme-first.js"></script>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/glass.css">
+<link rel="modulepreload" href="src/lib/dom.js">
+<link rel="modulepreload" href="src/lib/rpc.js">
+<link rel="modulepreload" href="src/lib/chip.js">
+<link rel="modulepreload" href="src/lib/wheel.js">
+<link rel="modulepreload" href="src/ui/icons.js">
+<link rel="modulepreload" href="src/ui/floating.js">
+<link rel="modulepreload" href="src/shortcuts.js">
+<link rel="modulepreload" href="src/settings.js">
+<link rel="modulepreload" href="src/open.js">
+<link rel="modulepreload" href="src/platform.js">
+<link rel="modulepreload" href="src/reader/viewport.js">
+<link rel="modulepreload" href="src/reader/page-view.js">
+<link rel="modulepreload" href="src/reader/selection.js">
+<link rel="modulepreload" href="src/ink/kinds.js">
+<link rel="modulepreload" href="src/ink/grain.js">
+<link rel="modulepreload" href="src/ink/shape.js">
+<link rel="modulepreload" href="src/ink/sheet.js">
+<link rel="modulepreload" href="src/ink/snap.js">
+<link rel="modulepreload" href="src/ink/forms.js">
+<link rel="modulepreload" href="src/ink/neat.js">
+<link rel="modulepreload" href="src/ink/script.js">
+<link rel="modulepreload" href="src/ink/level.js">
+<link rel="modulepreload" href="src/ink/notes.js">
+<link rel="modulepreload" href="src/ink/pack.js">
+<link rel="modulepreload" href="src/ink/saver.js">
+<link rel="modulepreload" href="src/ink/erase.js">
+<link rel="modulepreload" href="src/ink/history.js">
+<link rel="modulepreload" href="src/ink/glass.js">
+<link rel="modulepreload" href="src/ink/lasso.js">
+<link rel="modulepreload" href="src/ink/cover.js">
+<link rel="modulepreload" href="src/ink/writer.js">
+<link rel="modulepreload" href="src/ui/colors.js">
+<link rel="modulepreload" href="src/ui/chosen.js">
+<link rel="modulepreload" href="src/reader/marked-text.js">
+<link rel="modulepreload" href="src/ui/lens.js">
+<link rel="modulepreload" href="src/ui/pens.js">
+<link rel="modulepreload" href="src/reader/fold.js">
+<link rel="modulepreload" href="src/ui/find.js">
+<link rel="modulepreload" href="src/ui/covers.js">
+<link rel="modulepreload" href="src/ui/quiz.js">
+<link rel="modulepreload" href="src/files/index.js">
+<link rel="modulepreload" href="src/files/kind.js">
+<link rel="modulepreload" href="src/files/zip.js">
+<link rel="modulepreload" href="src/ui/home.js">
+<link rel="modulepreload" href="src/ui/fronts.js">
+<link rel="modulepreload" href="src/ui/carry.js">
+<link rel="modulepreload" href="src/ink/scene.js">
+<link rel="modulepreload" href="src/ui/replay.js">
+<link rel="modulepreload" href="src/reader/print.js">
+<link rel="modulepreload" href="src/files/letters.js">
+<script type="module" src="src/main.js"></script>
+</head>
+<body class="empty">
+<header class="top">
+  <div class="left"><h1 class="name" id="name" dir="auto">Milori</h1></div>
+  <div class="center num" id="nav">
+    <button class="btn wide" type="button" id="prev" data-tip="Previous page" aria-label="Previous page" data-icon="up"></button>
+    <input class="box" id="page" inputmode="numeric" autocomplete="off" aria-label="Page number" value="1"><span class="of" id="count">/ 1</span>
+    <button class="btn wide" type="button" id="next" data-tip="Next page" aria-label="Next page" data-icon="down"></button>
+    <span class="gap wide"></span>
+    <button class="btn wide" type="button" id="out" data-tip="Zoom out" data-command="zoom-out" aria-label="Zoom out" data-icon="minus"></button>
+    <input class="box zoom wide" id="zoom" inputmode="numeric" autocomplete="off" aria-label="Zoom percentage" value="100%">
+    <button class="btn wide" type="button" id="in" data-tip="Zoom in" data-command="zoom-in" aria-label="Zoom in" data-icon="plus"></button>
+  </div>
+  <div class="right">
+    <button class="btn needs-pdf" type="button" id="find" data-tip="Search" data-command="find" aria-label="Search in this PDF" aria-expanded="false" data-icon="search"></button>
+    <button class="btn needs-pdf" type="button" id="pen" data-tip="Write" data-command="write" aria-label="Write on the PDF" aria-pressed="false" data-icon="pen"></button>
+    <button class="btn needs-pdf" type="button" id="board" data-tip="Whiteboard" data-command="board" aria-label="Whiteboard" aria-pressed="false" data-icon="board"></button>
+    <button class="btn" type="button" id="more" data-tip="Menu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" data-icon="more"></button>
+  </div>
+  <div class="progress" id="progress" role="progressbar" aria-label="Opening" hidden><i></i></div>
+</header>
+
+<main class="desk" id="desk" tabindex="0" aria-label="Document"><div class="stage" id="stage"></div></main>
+
+<section class="start" id="start" aria-labelledby="start-title">
+  <div class="shelf" id="library">
+    <header><h2 id="start-title">Library<span id="many"></span></h2><span class="grow"></span><input class="field" id="seek" type="search" placeholder="Search names and words inside" aria-label="Search the names of your PDFs, and the words inside them" autocomplete="off" spellcheck="false"><span class="grow"></span><button class="btn" type="button" id="own" data-tip="Whiteboard" aria-label="Whiteboard" data-command="board" data-icon="board"></button><button class="btn" type="button" id="on-screen" aria-label="Write on the screen" data-icon="pen"></button><button class="btn primary start-open" type="button" id="choose" data-tip="Open a file" data-command="open-file">Open</button><button class="btn" type="button" id="rest" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"></button></header>
+    <div id="everywhere" hidden></div>
+    <section id="sets" hidden></section>
+    <section class="boards" id="boards" hidden></section>
+    <section id="still" hidden><h3>Continue reading</h3><ul id="going"></ul></section>
+    <div class="head"><h3 id="which">On this computer</h3><span class="acts"><button class="btn plain" type="button" id="add-folder">Add a folder</button><span class="seg" role="group" aria-label="Order"><button type="button" data-order="changed" aria-pressed="true">Newest</button><button type="button" data-order="name" aria-pressed="false">By name</button></span></span></div>
+    <ul id="all"></ul><div id="further" hidden></div><button class="btn plain" type="button" id="every" hidden></button>
+    <section id="inside" hidden aria-live="polite"><h3>Inside your PDFs<span class="quiet" id="times"></span></h3><p class="quiet" id="reading" hidden></p><ul id="found"></ul></section><div id="nothing" hidden><strong></strong><p class="quiet"></p></div>
+    <form id="address" hidden><input id="url"><p id="url-error"></p></form>
+  </div>
+</section>
+<button class="btn float leave" type="button" id="leave" data-tip="Leave focus mode" data-command="focus" aria-label="Leave focus mode" data-icon="close"></button>
+<input type="file" id="file" multiple accept="application/pdf,.pdf,.docx,.docm,.dotx,.pptx,.pptm,.ppsx,.xlsx,.xlsm,image/*,.txt,.md,.csv,.readpdf" hidden>
+</body>
+</html>

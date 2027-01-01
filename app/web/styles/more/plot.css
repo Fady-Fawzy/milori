@@ -1,0 +1,72 @@
+/* Draw a graph dialog: calm glass panel over the page or whiteboard. */
+dialog.panel.plot { width: min(740px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: var(--s4) var(--s6) var(--s4); overflow: auto; }
+.plot-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); }
+.plot-head h2 { margin: 0; }
+
+.plot-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s4); align-items: start; }
+.plot-controls { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+
+/* Formula rows */
+.plot-rows { display: flex; flex-direction: column; gap: var(--s2); }
+.plot-row { position: relative; display: flex; flex-direction: column; gap: var(--s1); }
+.plot-line { display: flex; align-items: center; gap: var(--s2); }
+.plot-dot { flex: none; width: 32px; height: var(--hit); }
+.plot .plot-expr { flex: 1; margin: 0; font-family: var(--font); }
+.plot-clear { flex: none; color: var(--text-2); }
+.plot-clear:hover { color: var(--text); }
+
+/* Inline pen colour picker */
+.plot-swatches { display: flex; align-items: center; gap: 2px; padding: var(--s1); width: fit-content; border-radius: var(--r-control); background: var(--field); border: 1px solid var(--line); }
+[data-look="glass"] .plot-swatches { border-radius: var(--pill); padding: 2px var(--s1); }
+
+/* Friendly inline error pointing at the offending spot */
+.plot-err { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); padding-inline-start: 40px; font-size: var(--t-small); line-height: 16px; cursor: pointer; }
+.plot-ranges .plot-err { padding-inline-start: 0; }
+.plot-spot { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: var(--field); color: var(--text); direction: ltr; unicode-bidi: isolate; }
+.plot-spot mark { background: color-mix(in srgb, var(--danger) 30%, transparent); color: var(--danger); font-weight: 700; border-radius: 3px; padding: 0 2px; text-decoration: underline; }
+
+/* Example chips */
+.plot-examples { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.plot-chip { height: 28px; padding: 0 var(--s3); border-radius: 999px; background: var(--field); border: 1px solid var(--line); font-size: var(--t-small); font-weight: 500; color: var(--text); transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+@media (hover: hover) { .plot-chip:hover { background: var(--hover); border-color: var(--field-line); } }
+.plot-chip:active { background: var(--press); }
+
+/* Optional x / y bounds */
+.plot-ranges { display: flex; flex-direction: column; gap: var(--s2); }
+.plot-range { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--s2); }
+.plot-axis-lbl { font-weight: 600; color: var(--text-2); text-align: center; }
+.plot .plot-bound { height: 32px; margin: 0; padding: 0 var(--s2); font-size: var(--t-small); text-align: center; }
+[data-look="glass"] .plot .plot-bound { padding: 0 var(--s3); }
+
+/* Grid and Numbers switches */
+.plot-switches { display: flex; align-items: center; gap: var(--s6); padding-top: var(--s1); }
+.plot-toggle { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 500; cursor: pointer; }
+
+/* Live preview on paper */
+.plot-preview { position: relative; border-radius: var(--r-control); overflow: hidden; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 1px 3px #0000001f; aspect-ratio: 360 / 260; }
+[data-look="glass"] .plot-preview { border-radius: 16px; }
+.plot-canvas { display: block; width: 100%; height: 100%; }
+.plot-hint { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-size: var(--t-small); color: #56605c; pointer-events: none; }
+
+dialog.panel.plot .acts { margin-top: var(--s4); }
+
+/* Glass refinements matching the other panels */
+[data-look="glass"] .plot .field { background: var(--field); border-color: transparent; }
+[data-look="glass"] .plot .field:focus { border-color: var(--accent); background: var(--raised); }
+[data-look="glass"] .plot .field[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.plot .field[aria-invalid="true"] { border-color: var(--danger); }
+
+/* Phone and narrow windows: stack preview calmly above controls */
+@media (max-width: 720px) {
+  dialog.panel.plot { width: min(460px, calc(100% - 16px)); padding: var(--s4); }
+  .plot-body { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .plot-preview { order: -1; max-height: 220px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .plot-dot { width: 44px; }
+  .plot-err { padding-inline-start: 0; }
+  .plot-chip { min-height: 36px; padding: 0 14px; font-size: var(--t-body); }
+  .plot .plot-bound { height: 44px; font-size: 16px; }
+  .plot-toggle { min-height: 44px; }
+  .plot-switches { gap: var(--s4); }
+}

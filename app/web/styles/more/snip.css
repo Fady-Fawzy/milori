@@ -1,0 +1,5 @@
+/* Snip: a sheet over everything that takes the drag. The page is dimmed around the rectangle, and nothing else is. */
+.snip { position: fixed; inset: 0; z-index: 18; cursor: crosshair; touch-action: none; user-select: none; }
+.snip:focus-visible { outline: none; }
+.snip-page { position: fixed; overflow: hidden; pointer-events: none; }
+.snip-cut { position: absolute; box-shadow: 0 0 0 1px #fff, 0 0 0 2px #0b6b57, 0 0 0 200vmax #00000059; }

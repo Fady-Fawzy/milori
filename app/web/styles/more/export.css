@@ -1,0 +1,3 @@
+.export > label { display: block; margin-bottom: var(--s1); }
+.export .option label { display: block; }
+@media (pointer: coarse) { .export .option label { min-height: 24px; } .export .switch { margin: 12px 0; } }

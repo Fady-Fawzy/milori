@@ -1,0 +1,133 @@
+/* The glass look. The controls are panes of glass over the page, and the page passes under them. All of it hangs on
+   `data-look="glass"`; the solid look is app.css alone. The bending of light at the rim is `--lens`, made in ui/lens.js. */
+[data-look="glass"] {
+  --r-panel: 20px;
+  --r-control: 14px;
+  --pill: 999px;
+  --spring: cubic-bezier(.25, 1.4, .45, 1);
+  --glide: cubic-bezier(.3, 1.25, .5, 1);
+  /* What shines through is first pressed towards the colour of the glass, so that words on it can be read over any page. */
+  --haze: blur(1.6px);
+  --clear: saturate(2.4) contrast(.46) brightness(1.37);
+  --frost: blur(16px) saturate(2.6) contrast(.5) brightness(1.33);
+  --tint: #ffffff57;
+  --tint-thick: #f8faf99a;
+  --mist: #f3f5f4f2;
+  --text-2: #3f4844;
+  --rim: inset 0 0 0 .5px #ffffff99, inset 1px 1.5px 1px -1px #ffffff, inset -1px -1.5px 1px -1px #ffffffb3, inset 0 -8px 14px -10px #0b6b5752, inset 0 8px 12px -10px #ffffff;
+  --shine: linear-gradient(115deg, #ffffff, #ffffff66 22%, #ffffff1f 45%, #ffffff33 70%, #ffffffe6);
+  --sheen: linear-gradient(#ffffff57, #ffffff0a 46%, #ffffff00 60%, #ffffff33);
+  --fall: #ffffff80;
+  --glow: #ffffffd9;
+  --bead: #ffffff52;
+  --edge: 0 0 0 .5px #1a1e1d38;
+  --lift: 0 1px 2px #1a1e1d1f, 0 4px 10px -2px #1a1e1d1f, 0 14px 34px -6px #1a1e1d3d;
+  --hover: #1a1e1d14;
+  --press: #1a1e1d26;
+  --field: #1a1e1d12;
+}
+[data-look="glass"][data-theme="dark"] {
+  --desk: #000; /* nothing but the page is to be seen */
+  --clear: saturate(2.1) contrast(.76) brightness(.4);
+  --frost: blur(16px) saturate(2.3) contrast(.62) brightness(.48);
+  --tint: #1a1f1d4d;
+  --tint-thick: #1a1f1d8f;
+  --mist: #353a38f2;
+  --text-2: #d3dad6;
+  --rim: inset 0 0 0 .5px #ffffff24, inset 1px 1.5px 1px -1px #ffffffb3, inset -1px -1.5px 1px -1px #ffffff66, inset 0 -8px 14px -10px #3fd69b73, inset 0 8px 12px -10px #ffffff59;
+  --shine: linear-gradient(115deg, #ffffffd9, #ffffff4d 20%, #ffffff14 45%, #ffffff1f 72%, #ffffff8c);
+  --sheen: linear-gradient(#ffffff1f, #ffffff05 46%, #ffffff00 60%, #ffffff12);
+  --fall: #ffffff21;
+  --glow: #ffffff12;
+  --bead: #ffffff80;
+  --edge: 0 0 0 .5px #0000008c;
+  --lift: 0 1px 2px #00000059, 0 4px 10px -2px #0000004d, 0 12px 30px -8px #00000080;
+  --hover: #ffffff1f;
+  --press: #ffffff38;
+  --field: #ffffff1a;
+}
+
+/* The page passes under the bar: the column keeps its place and its height, and is only seen further up. */
+[data-look="glass"] body:not(.focus, .screen) .desk { top: 0; padding-top: var(--bar); scroll-padding-top: calc(var(--bar) + 12px); }
+[data-look="glass"] .start { top: 0; }
+[data-look="glass"] .start .col { margin-top: calc(var(--bar) + 32px); min-height: calc(100% - var(--bar) - 32px); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+
+/* The two kinds of glass: clear for the capsules, frosted for whatever has more to read. A pane out of sight costs nothing. */
+[data-look="glass"] :is(.top > .left, .top > .center, .top > .right, .pens, .strip, .chosen, .find, .player, .toast, .leave, .board.large .lead, .board.large .tail) { background: var(--sheen), var(--tint); -webkit-backdrop-filter: var(--haze) var(--clear); backdrop-filter: var(--haze) var(--lens,) var(--clear); box-shadow: var(--rim), var(--edge), var(--lift); border: 0; border-radius: calc(var(--hit) / 2 + 4px); transition: background-color 200ms var(--ease); isolation: isolate; }
+/* The light: it falls on the rim from the upper left, and where the mouse is it shines on the pane and along the rim beside it (ui/lens.js says where). */
+[data-look="glass"] :is(.top > .left, .top > .center, .top > .right, .pens, .strip, .chosen, .find, .player, .toast, .leave, .board.large .lead, .board.large .tail)::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(110px circle at var(--gx, 50%) var(--gy, 50%), var(--glow), transparent); opacity: 0; transition: opacity 320ms var(--ease); }
+[data-look="glass"] :is(.top > .left, .top > .center, .top > .right, .pens, .strip, .chosen, .find, .player, .toast, .leave, .board.large .lead, .board.large .tail)::after { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: radial-gradient(80px circle at var(--gx, -200px) var(--gy, 50%), #ffffff, transparent), var(--shine); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@media (hover: hover) { [data-look="glass"] :is(.top > .left, .top > .center, .top > .right, .pens, .strip, .chosen, .find, .player, .toast, .leave, .board.large .lead, .board.large .tail):hover::before { opacity: 1; } }
+[data-look="glass"] :is(.menu, .pen-set, .hues, .panel) { background: linear-gradient(var(--fall), transparent 110px), var(--tint-thick); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); box-shadow: var(--rim), var(--edge), var(--lift); border: 0; }
+/* While a page changes its size the graphics chip has its hands full: the panes mist over, and clear again when it is done. */
+[data-look="glass"] .zooming :is(.top > .left, .top > .center, .top > .right, .pens, .strip, .chosen, .find, .board.large .lead, .board.large .tail) { background: var(--mist); -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+[data-look="glass"] .away:not(.pens) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lenses { position: absolute; }
+[data-look="glass"] .pens.bubble { border-radius: 50%; }
+
+/* Even over a black page */
+[data-look="glass"][data-theme="light"] :is(.top, .pens, .strip, .chosen, .find, .player, .toast, .leave) { --text-2: #29302d; --accent: #07503f; }
+
+/* The bar comes apart into panes. Between them there is only the page, which can be moved and written on there too. */
+[data-look="glass"] .top { inset: 0 15px auto 0; height: auto; padding: 6px 8px 0; column-gap: 8px; align-items: start; background: none; border: 0; pointer-events: none; }
+[data-look="glass"] .top > :is(.left, .center, .right) { position: relative; pointer-events: auto; min-width: 0; justify-self: start; max-width: 100%; min-height: calc(var(--hit) + 8px); padding: 4px; }
+[data-look="glass"] .top > .right { justify-self: end; }
+[data-look="glass"] .name { margin: 0 var(--s3); }
+[data-look="glass"] .top .progress { inset: 0 -15px auto 0; }
+
+/* Round things in round panes. A button gives a little under the finger. */
+[data-look="glass"] :is(.btn, .box, .field, .seg, .seg button, .top *, .pens .grip, .unfold) { border-radius: var(--pill); }
+[data-look="glass"] .btn .icon { transition: scale 260ms var(--spring); }
+[data-look="glass"] .btn:active .icon { scale: .86; transition-duration: 60ms; }
+[data-look="glass"] .seg button[aria-checked="true"] { box-shadow: 0 0 0 .5px var(--line), 0 1px 3px #0000002e; }
+[data-look="glass"][data-theme="dark"] .seg button[aria-checked="true"] { background: #ffffff26; }
+/* Small words that are not white need a little more light to be read over a white page. */
+[data-look="glass"][data-theme="dark"] .find { --text-2: #dbe1de; --danger: #ffaca3; }
+[data-look="glass"][data-theme="dark"] .toast { --accent: #63e0b0; }
+[data-look="glass"] .find .field { border-color: transparent; background: var(--field); }
+[data-look="glass"] .find .field:focus { border-color: var(--accent); }
+[data-look="glass"] .toast { padding-left: 18px; }
+@media (min-width: 641px) { [data-look="glass"] body:not(.focus) .find { right: 23px; } }
+
+/* The tool in the hand lies under a drop that runs along the bar to the next one, and the colours are beads. */
+.drop { display: none; }
+[data-look="glass"] .pens .btn.is-on:not(.sample, [aria-expanded="true"]) { background: radial-gradient(90% 70% at 50% 4%, var(--bead), transparent) var(--accent); box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -3px 6px #00000026, 0 3px 14px -2px var(--accent); }
+@supports (anchor-name: --hand) {
+  [data-look="glass"] .pens .btn.is-on:not(.sample, [aria-expanded="true"]) { anchor-name: --hand; background: none; box-shadow: none; }
+  [data-look="glass"] .pens:has(.btn.is-on:not(.sample, [aria-expanded="true"])) .drop { display: block; position: absolute; z-index: -1; position-anchor: --hand; left: anchor(left); top: anchor(top); width: anchor-size(width); height: anchor-size(height); border-radius: var(--pill); pointer-events: none; background: radial-gradient(90% 70% at 50% 4%, var(--bead), transparent) var(--accent); box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -3px 6px #00000026, 0 3px 14px -2px var(--accent); transition: left 300ms var(--glide); }
+}
+[data-look="glass"] :is(.pens, .chosen, .hues) .dab:not(.rubs) i { background: radial-gradient(75% 55% at 50% 12%, #ffffff8c, transparent) var(--c); box-shadow: inset 0 0 0 .5px #ffffff59, inset 0 -2px 3px #00000040, 0 1px 3px #00000059; }
+
+/* Menus and panels grow out of what opened them. */
+[data-look="glass"] .menu { padding: 6px; right: 23px; transform-origin: 100% 0; animation: pour 260ms var(--spring); }
+[data-look="glass"] .pen-set { padding: var(--s4); transform-origin: 80% 100%; animation: pour 260ms var(--spring); }
+[data-look="glass"] .panel { --r-panel: 28px; animation: pour 280ms var(--spring); }
+[data-look="glass"] .panel .field { padding: 0 var(--s4); }
+[data-look="glass"] .panel::backdrop { background: #00000038; }
+@keyframes pour { from { opacity: 0; scale: .88; } }
+
+[data-look="glass"] .panel.tools { transform-origin: 50% 0; } [data-look="glass"] .tools .tools-field .field { padding: 0 var(--s2); background: none; } [data-look="glass"] .tool:not(.sign) { border-radius: 14px; }
+
+/* From edge to edge there is only paper, and the panes float on it. */
+[data-look="glass"] body .board.board.large { border-radius: 0; box-shadow: none; } [data-look="glass"] body .board.board.large .head { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* The whiteboard is paper with a head of glass. While a corner is pulled its surface is plain. */
+[data-look="glass"] .board { background: none; box-shadow: var(--edge), var(--lift); }
+[data-look="glass"] .board .head { background: var(--mist); box-shadow: var(--rim); transition: background-color 200ms var(--ease); }
+[data-look="glass"] body:not(.zooming) .board.clear:not(.large) .head { background: var(--sheen), var(--tint-thick); -webkit-backdrop-filter: var(--haze) var(--clear); backdrop-filter: var(--haze) var(--clear); }
+[data-look="glass"] body .board.board.pulled .head { background: var(--mist); -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+[data-look="glass"] .board .found { border-radius: var(--pill); }
+[data-look="glass"] .board.small { border-radius: var(--pill); }
+
+@media (max-width: 640px), (pointer: coarse) {
+  [data-look="glass"] .top { right: 0; padding-top: 2px; } [data-look="glass"] .top .progress { right: 0; } [data-look="glass"] .menu { right: 8px; } [data-look="glass"] .board .head { padding: 0; }
+  /* As high as a finger needs, and no higher: the round behind a button is smaller than what can be touched. */
+  [data-look="glass"] .top > :is(.left, .center, .right) { min-height: var(--hit); padding: 0 2px; border-radius: calc(var(--hit) / 2); }
+  [data-look="glass"] .top .btn { border: 4px solid transparent; padding: 0; background-clip: padding-box; }
+}
+@media (max-width: 640px) {
+  [data-look="glass"] .top { padding: 2px 6px 0; }
+  [data-look="glass"] .start .col { margin-top: calc(var(--bar) + 16px); }
+  /* A sheet that floats, as everything else does */
+  [data-look="glass"] .menu { inset: auto 6px max(6px, env(safe-area-inset-bottom)); max-height: calc(100% - 52px); border-radius: 28px; padding: var(--s1) var(--s2); transform-origin: 50% 100%; }
+  [data-look="glass"] .menu hr { margin: 2px var(--s3); }
+}
