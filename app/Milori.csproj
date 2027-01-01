@@ -9,8 +9,11 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>Milori</RootNamespace>
     <AssemblyName>Milori</AssemblyName>
-    <Version>0.17.0</Version>
+    <Version>0.17.1</Version>
     <Product>Milori</Product>
+    <Authors>Fady Fawzy</Authors>
+    <Company>Fady Fawzy</Company>
+    <Copyright>Copyright © 2026-2027 Fady Fawzy</Copyright>
     <AssemblyTitle>Milori</AssemblyTitle>
     <Description>Read PDFs and write on them by hand</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>

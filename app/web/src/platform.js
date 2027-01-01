@@ -79,5 +79,11 @@ export async function options() {
     hearing = false; now = await app.call('presence', { keys: [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', key].filter(Boolean).join('+') }); show();
   });
   show(); const row = (id, name, text, control) => el('div.option', {}, el('div', {}, el('label', { htmlFor: id }, el('strong', {}, name)), typeof text === 'string' ? el('p.quiet', { id: id + '-why' }, text) : text), control);
-  return [row('keys', 'Write on the screen', why, keys), ...await quickRows(app), row('stay', 'Stay ready when the window is closed', 'The keys go on working. Milori waits beside the clock, where you can also quit it.', stay), row('starts', 'Start with Windows', 'Without a window, only so that the keys work.', starts), row('film', 'Opening film', 'The short film when the window opens. A click or any key ends it.', film), ...await calls.rows()];
+  return [row('keys', 'Write on the screen', why, keys), ...await quickRows(app), row('stay', 'Stay ready when the window is closed', 'The keys go on working. Milori waits beside the clock, where you can also quit it.', stay), row('starts', 'Start with Windows', 'Without a window, only so that the keys work.', starts), row('film', 'Opening film', 'The short film when the window opens. A click or any key ends it.', film), ...await calls.rows(), await maker()];
+}
+// Who made it, at the end of the settings
+async function maker() {
+  const m = await app.call('maker', {}), write = el('button.btn.plain', { type: 'button', id: 'write-maker' }, 'Write an e-mail');
+  write.addEventListener('click', () => app.call('maker', { write: true }).catch(async () => { (await import('./ui/floating.js')).say(`No e-mail program is set up. The address is ${m.mail}`, { stay: 9000 }); }));
+  return el('div.option.maker', { id: 'maker' }, el('div', {}, el('strong', {}, `Milori ${m.version}`), el('p.quiet', {}, `Made by ${m.name}`), el('p.quiet', {}, m.mail)), write);
 }

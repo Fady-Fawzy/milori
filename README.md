@@ -103,6 +103,12 @@ dotnet publish app -c Release -o app/dist
 node app/tests/all.mjs
 ```
 
+## Who made it
+
+Milori is made by **Fady Fawzy**. Questions and ideas are welcome: [fady.fawzy2006@gmail.com](mailto:fady.fawzy2006@gmail.com). For bugs, an [issue](https://github.com/Fady-Fawzy/milori/issues) is better, because others can see the answer too.
+
 ## Licence
+
+Copyright © 2026-2027 Fady Fawzy.
 
 [GPL-3.0](LICENSE): use it, change it and share it. If you share a changed version, share its source too. The parts made by others are listed in [THIRD-PARTY.md](THIRD-PARTY.md).

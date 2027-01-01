@@ -518,6 +518,14 @@ public partial class MainWindow : Window
             b.On("bar", a => Task.FromResult<object?>(KitForTest(a)));
         }
         b.On("presence", a => Task.FromResult<object?>(Being(a)));
+        b.On("maker", a =>
+        {
+            const string Maker = "Fady Fawzy", Mail = "fady.fawzy2006@gmail.com";
+            string version = typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
+            if (a.TryGetProperty("write", out _) && !start.Hidden) // the address stands here, and never comes from a page
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"mailto:{Mail}?subject=Milori%20{version}") { UseShellExecute = true });
+            return Task.FromResult<object?>(new { name = Maker, mail = Mail, version });
+        });
         b.On("remove", async a =>
         {
             string p = a.GetProperty("path").GetString()!;

@@ -504,3 +504,4 @@ body.dropping-page::after { content: "Drop on the page" !important; }
 /* With several files side by side the window has one bar of tools for all of them (kit.js) */
 .shared body .top, .shared .pens { display: none !important; }
 .chosen [data-command="copy-chosen"] { padding: 0 var(--s3); gap: 8px; font-size: 15px; } .chosen [data-command="copy-chosen"]::after { content: "Copy"; }
+.maker p { user-select: text; cursor: text; }
